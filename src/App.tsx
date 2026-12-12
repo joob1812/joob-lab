@@ -1,175 +1,267 @@
-import { useState } from 'react';
-import { Link, Routes, Route } from 'react-router-dom';
-import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai'
-import About from './components/About';
-import Contact from './components/Contact';
-import Home from './components/Home';
-import Projects from './components/Projects';
-import SideBar from './components/SideBar';
-import Skills from './components/Skills';
-import { Dialog, Switch } from '@headlessui/react'
+import type { ReactNode } from 'react'
+import {
+  bancTekki,
+  certifications,
+  chiffresPencum,
+  competences,
+  contact,
+  formation,
+  langues,
+  realisations,
+  sens,
+  services,
+} from './data'
 
+const photo = `${import.meta.env.BASE_URL}Profile_1.jpg`
 
-
-function App() {
-
-  const [enabled, setEnabled] = useState(false)
-
-
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-
-  const [darkMode, setDarkMode] = useState(false);
-
-  const menu = [
-    {
-      id: 1,
-      name: "ACCUEIL",
-      url: "/"
-    },
-    {
-      id: 2,
-      name: "A PROPOS",
-      url: "/About"
-    },
-    {
-      id: 3,
-      name: "COMPETENCES",
-      url: "/Skills"
-    },
-    {
-      id: 4,
-      name: "PROJETS",
-      url: "/Projects"
-    },
-    {
-      id: 5,
-      name: "CONTACT",
-      url: "/Contact"
-    },
-  ];
+function Lien({ url, children }: { url: string; children: ReactNode }) {
+  const externe = url.startsWith('http')
   return (
-    <div className={darkMode ? "dark" : ""}>
-      <div className='dark:bg-gray-900 h-full'>
-        
-        <header className="flex items-center fixed
-        w-full justify-between h-[50px]
-         bg-white dark:bg-gray-900">
-          <div className='w-[50px] h-[50px] bg-gradient-to-t from-gray-500 to-gray-900'>
-            <a href="/"><img src="/Logo_SC.png"
-              alt="Le logo de JoOb" className='p-2' /></a>
-          </div>
-          
-          <div className='hidden lg:flex lg:gap-x-14 border-b rounded-b-2xl dark:border-gray-600 border-gray-300 p-3'>
-            {menu.map((item) => (
-              <div key={item.name} 
-                className={`cursor-pointer text-sm font-bold leading-6 transition-all 
-                ${location.pathname === item.url ? 'text-yellow-500 border-b-2 border-gray-400' : 'text-gray-900 dark:text-gray-200 hover:text-yellow-500 hover:underline'
-                  }`}>
-                <Link to={item.url}>{item.name}</Link>
-              </div>
-            ))}
-          </div>
-
-          <div className='w-[50px] h-[40px] 
-                bg-white flex justify-center items-center dark:bg-gray-900'
-          >
-            <div className="p-1 lg:block hidden">
-              <Switch
-                checked={enabled}
-                onChange={setEnabled}
-                onClick={() => setDarkMode(!darkMode)}
-                className={`${enabled ? 'bg-gray-100' : 'bg-gray-900'}
-          relative inline-flex h-[19px] w-[32px] shrink-0 cursor-pointer rounded-full border-2 border-gray-400 dark:border-gray-400 transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2  focus-visible:ring-white/75`}
-              >
-                <span className="sr-only">Thème Sombre</span>
-                <span
-                  aria-hidden="true"
-                  className={`${enabled ? 'translate-x-3' : 'translate-x-0}'}
-            pointer-events-none inline-block h-[15px] w-[15px] transform dark:bg-gray-900 bg-gray-100 border border-gray-950 dark:border-gray-100 rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out`}
-                />
-              </Switch>
-            </div>
-            <AiOutlineMenu onClick={() => setMobileMenuOpen(true)} className='w-6 h-6 dark:text-gray-100 cursor-pointer lg:hidden ' />
-            <span className="sr-only">Ouvrir le menu</span>
-          </div>
-
-          <Dialog as="div" className={`lg:hidden ${darkMode ? "dark" : ""}`} open={mobileMenuOpen} onClose={setMobileMenuOpen}>
-            <div className="fixed inset-0 z-50" />
-            <Dialog.Panel className="fixed border-l- dark:border-gray-100/50 bg-white inset-y-0 right-0 z-50 w-full overflow-y-auto  dark:bg-gray-900 dark:text-gray-100  px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-              <div className="flex items-center justify-between ">
-                <a href="/" className="-m-1.5 p-1.5">
-                  <span className="sr-only">JoOb Company</span>
-                  <img
-                    className="h-8 w-auto hover:scale-110 transition-all"
-                    src="/Logo_SC.png"
-                    alt="Le logo de JoOb"
-                  />
-                </a>
-                <button
-                  type="button"
-                  className="-m-2.5 rounded-md p-2.5 text-gray-700 dark:text-gray-200/50"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <span className="sr-only">Close menu</span>
-                  <AiOutlineClose className="h-8 w-8 rounded-md hover:bg-gray-100/50 p-1 transition-all" aria-hidden="true" />
-                </button>
-              </div>
-              <div className="mt-6 flow-root ">
-                <div className="-my-6 divide-y divide-gray-500/10">
-                  <div className="space-y-2 py-6">
-                    {menu.map((item) => (
-                      <div>
-                        <Link to={item.url} onClick={() => setMobileMenuOpen(false)} className='cursor-pointer -mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'>{item.name}</Link>
-                      </div>
-                    ))}
-                  </div>
-                  
-                </div>
-              </div>
-              <div className='border-b border-gray-200 dark:border-gray-700 mt-5'></div>
-              <div className="p-1 pt-4 h-[30px] w-[30px] mt-4">
-                <Switch
-                  checked={enabled}
-                  onChange={setEnabled}
-                  onClick={() => { setDarkMode(!darkMode), setMobileMenuOpen(false) }}
-                  className={`${enabled ? 'bg-gray-100' : 'bg-gray-900'}
-          relative inline-flex h-[19px] w-[32px] shrink-0 cursor-pointer rounded-full border-2 border-gray-400 dark:border-gray-400 transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2  focus-visible:ring-white/75`}
-                >
-                  <span className="sr-only">Thème Sombre</span>
-                  <span
-                    aria-hidden="true"
-                    className={`${enabled ? 'translate-x-3' : 'translate-x-0}'}
-            pointer-events-none inline-block h-[15px] w-[15px] transform dark:bg-gray-900 bg-gray-100 border border-gray-950 dark:border-gray-100 rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out`}
-                  />
-                </Switch>
-              </div>
-            </Dialog.Panel>
-          </Dialog>
-        </header>  
-        <SideBar />
-        <div>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/About" element={<About />} />
-            <Route path="/Projects" element={<Projects />} />
-            <Route path="/Contact" element={<Contact />} />
-            <Route path="/Skills" element={<Skills />} />
-          </Routes>
-        </div>
-        <footer className='mt-[30px] h-24 dark:bg-gray-950 bg-gray-100 text-gray-800 dark:text-gray-300'>
-          <div className='flex justify-center gap-2 py-3'>
-            {menu.map((item) => (
-              <div className='cursor-pointer
-              text-sm font-semibold leading-6 text-gray-900 dark:text-gray-200 hover:underline transition-all'>
-                <Link to={item.url}>{item.name}</Link>
-              </div>
-            ))}
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
+    <a href={url} {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      {children}
+    </a>
+  )
 }
 
-export default App;
+function Rubrique({ id, nom, children }: { id: string; nom: string; children: ReactNode }) {
+  return (
+    <section className="rubrique" id={id} aria-labelledby={`${id}-titre`}>
+      <h2 className="rubrique-nom" id={`${id}-titre`}>
+        {nom}
+      </h2>
+      <div className="rubrique-corps">{children}</div>
+    </section>
+  )
+}
+
+function Banc() {
+  const max = 60
+  return (
+    <figure className="banc">
+      <figcaption>
+        <strong>Tekki face aux autres modèles</strong>
+        <span>Français vers wolof, phrases du quotidien. Score chrF++, plus haut c’est mieux.</span>
+      </figcaption>
+      <ol className="barres">
+        {bancTekki.map((m) => (
+          <li key={m.nom} className={m.nous ? 'nous' : undefined}>
+            <span className="barre-nom">
+              {m.nom}
+              <small>{m.taille} de paramètres</small>
+            </span>
+            <span className="barre-piste" aria-hidden="true">
+              <span className="barre" style={{ width: `${(m.score / max) * 100}%` }} />
+            </span>
+            <span className="barre-score">{m.score.toFixed(1).replace('.', ',')}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <a className="saut" href="#contenu">
+        Aller au contenu
+      </a>
+      <header className="entete">
+        <a className="marque" href="#haut" aria-label="JoOb, retour en haut">
+          JoOb
+        </a>
+        <nav aria-label="Sections">
+          <a href="#pencum">Péncum Wolof</a>
+          <a href="#realisations">Réalisations</a>
+          <a href="#services">Services</a>
+          <a href="#parcours">Parcours</a>
+          <a className="nav-contact" href="#contact">
+            Contact
+          </a>
+        </nav>
+      </header>
+
+      <main id="contenu">
+        <article className="entree" id="haut" aria-label="Jóob, présentation">
+          <div className="entree-texte">
+            <h1 className="vedette">
+              Jóob
+              <span className="vedette-api" aria-label="prononciation">
+                /ɟoːb/
+              </span>
+            </h1>
+            <p className="categorie">nom propre</p>
+            <ol className="sens">
+              {sens.map((s, i) => (
+                <li key={i} style={{ animationDelay: `${300 + i * 260}ms` }}>
+                  {s.abrev && <em>{s.abrev} </em>}
+                  {s.texte}
+                </li>
+              ))}
+            </ol>
+            <p className="voir-aussi">
+              <em>Voir aussi</em> <a href="#pencum">Péncum Wolof</a>, <a href="#contact">contact</a>.
+            </p>
+          </div>
+          <figure className="portrait">
+            <img src={photo} alt="Portrait de Pape Moussa Diop" width={682} height={768} />
+            <figcaption>Pape Moussa Diop, fondateur de JoOb. Khombole, Sénégal.</figcaption>
+          </figure>
+        </article>
+
+        <Rubrique id="pencum" nom="Projet phare">
+          <h3 className="titre-projet">Péncum Wolof</h3>
+          <p className="chapo">
+            En wolof, le pénc est la place où l’on se retrouve pour parler. Péncum Wolof en est la version en ligne :
+            on y apprend la langue, on cherche un mot, on traduit, et on parle à une IA qui comprend le wolof.
+          </p>
+          <p>
+            J’ai tout fait de bout en bout : la collecte et le nettoyage des données, l’entraînement des modèles, leur
+            compression pour tourner sans GPU, le serveur, l’API et le site.
+          </p>
+          <dl className="chiffres">
+            {chiffresPencum.map((c) => (
+              <div key={c.valeur}>
+                <dt>{c.valeur}</dt>
+                <dd>{c.libelle}</dd>
+              </div>
+            ))}
+          </dl>
+          <Banc />
+          <p className="liens">
+            <Lien url="https://pencumwolof.com/">Ouvrir Péncum Wolof</Lien>
+            <Lien url="https://pencumwolof.com/ia/">Voir les modèles et leurs scores</Lien>
+          </p>
+        </Rubrique>
+
+        <Rubrique id="realisations" nom="Réalisations">
+          <ol className="chrono">
+            {realisations.map((r) => (
+              <li key={r.titre}>
+                <span className="annee">{r.annee}</span>
+                <div>
+                  <h3>{r.titre}</h3>
+                  <p>{r.texte}</p>
+                  {r.liens && (
+                    <p className="liens">
+                      {r.liens.map((l) => (
+                        <Lien key={l.url} url={l.url}>
+                          {l.label}
+                        </Lien>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Rubrique>
+
+        <Rubrique id="services" nom="Services">
+          <p className="chapo">Ce que JoOb peut faire pour vous.</p>
+          <dl className="services">
+            {services.map((s) => (
+              <div key={s.titre}>
+                <dt>{s.titre}</dt>
+                <dd>
+                  {s.texte}
+                  {s.lien && (
+                    <>
+                      {' '}
+                      <Lien url={s.lien.url}>{s.lien.label}</Lien>
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Rubrique>
+
+        <Rubrique id="competences" nom="Compétences">
+          <dl className="competences">
+            {competences.map((c) => (
+              <div key={c.domaine}>
+                <dt>{c.domaine}</dt>
+                <dd>
+                  <ul>
+                    {c.liste.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Rubrique>
+
+        <Rubrique id="parcours" nom="Parcours">
+          <h3 className="sous-titre">Formation</h3>
+          <ul className="parcours">
+            {formation.map((f) => (
+              <li key={f.titre}>
+                <span className="periode">{f.periode}</span>
+                <span>
+                  <strong>{f.titre}</strong>
+                  <br />
+                  {f.lieu}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="sous-titre">Certifications</h3>
+          <ul className="parcours">
+            {certifications.map((c) => (
+              <li key={c.titre}>
+                <span className="periode">{c.date}</span>
+                <span>
+                  <strong>{c.titre}</strong>
+                  <br />
+                  {c.organisme}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="sous-titre">Langues</h3>
+          <p className="langues">
+            {langues.map((l, i) => (
+              <span key={l.langue}>
+                <strong>{l.langue}</strong>, {l.niveau}
+                {i < langues.length - 1 ? ' ; ' : '.'}
+              </span>
+            ))}
+          </p>
+        </Rubrique>
+
+        <Rubrique id="contact" nom="Contact">
+          <p className="chapo">Un projet, une mission, une question sur Péncum Wolof ? Écrivez-moi.</p>
+          <ul className="contact">
+            <li>
+              <span>E-mail</span>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+            <li>
+              <span>Téléphone</span>
+              <a href={contact.telLien}>{contact.telephone}</a>
+            </li>
+            <li>
+              <span>WhatsApp</span>
+              <Lien url={contact.whatsapp}>Envoyer un message</Lien>
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <Lien url={contact.linkedin}>linkedin.com/in/joob1812</Lien>
+            </li>
+            <li>
+              <span>GitHub</span>
+              <Lien url={contact.github}>github.com/joob1812</Lien>
+            </li>
+          </ul>
+        </Rubrique>
+      </main>
+
+      <footer className="pied">
+        <p>JoOb, {new Date().getFullYear()}. Fait à Khombole, au Sénégal.</p>
+      </footer>
+    </>
+  )
+}

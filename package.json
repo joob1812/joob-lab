@@ -1,43 +1,23 @@
 {
   "name": "joob-app",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.3.3",
-    "@headlessui/react": "^2.1.1",
-    "@heroicons/react": "^2.1.4",
-    "@react-pdf-viewer/core": "^3.12.0",
-    "eslint": "^8.56.0",
-    "firebase": "^10.12.3",
-    "framer-motion": "^11.2.13",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/literata": "^5.3.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-hook-form": "^7.52.1",
-    "react-icons": "^5.2.1",
-    "react-pdf": "^9.1.0",
-    "react-router-dom": "^6.24.1",
-    "react-type-animation": "^3.2.0",
-    "uninstall": "^0.0.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
-    "@types/react-router-dom": "^5.3.3",
-    "@typescript-eslint/eslint-plugin": "^7.15.0",
-    "@typescript-eslint/parser": "^7.15.0",
     "@vitejs/plugin-react": "^4.3.1",
-    "autoprefixer": "^10.4.19",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "eslint-plugin-react-refresh": "^0.4.7",
-    "postcss": "^8.4.39",
-    "tailwindcss": "^3.4.4",
     "typescript": "^5.5.3",
     "vite": "^5.3.3"
   }
