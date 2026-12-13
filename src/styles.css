@@ -1,11 +1,12 @@
 /* JoOb : le site se lit comme une entrée de dictionnaire.
-   Encre indigo sur papier froid, safran pour ce qui est à moi. */
+   Les couleurs viennent du logo : bleu nuit, jaune et orange. */
 
 :root {
   --papier: #f3f4f6;
-  --encre: #1a1f4b;
-  --indigo: #3347c4;
-  --safran: #f1b434;
+  --encre: #0e2656;
+  --indigo: #1f4fa8;
+  --safran: #ffbe1a;
+  --orange: #f2711c;
   --gris: #5b6078;
   --filet: #d3d6df;
 
@@ -75,18 +76,18 @@ a:hover {
   justify-content: space-between;
   gap: 24px;
   padding: 14px clamp(20px, 5vw, 64px);
-  background: rgba(243, 244, 246, 0.92);
+  background: rgba(243, 244, 246, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--filet);
   font-family: var(--grotesk);
 }
 .marque {
-  font-family: var(--grotesk);
-  font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  color: var(--encre);
-  text-decoration: none;
+  display: block;
+  line-height: 0;
+}
+.marque img {
+  height: 44px;
+  width: auto;
 }
 .entete nav {
   display: flex;
@@ -177,8 +178,17 @@ main {
   place-items: center;
 }
 .sens li:nth-child(2)::before {
-  background: var(--safran);
-  color: var(--encre);
+  background: var(--orange);
+  color: #fff;
+}
+.devise {
+  margin: 14px 0 0;
+  padding-left: 2.2em;
+  font-size: 1.05rem;
+}
+.devise em {
+  color: var(--gris);
+  margin-right: 4px;
 }
 .sens em {
   color: var(--gris);
@@ -213,7 +223,7 @@ main {
   aspect-ratio: 820 / 923;
   object-fit: cover;
   border-radius: 4px;
-  box-shadow: 12px 12px 0 var(--safran);
+  box-shadow: 12px 12px 0 var(--safran), 24px 24px 0 var(--orange);
 }
 .portrait figcaption {
   margin-top: 22px;
@@ -492,9 +502,16 @@ main {
 }
 
 .pied {
+  display: flex;
+  align-items: center;
+  gap: 24px;
   padding: 40px clamp(20px, 5vw, 64px) 56px;
   font-size: 0.95rem;
   color: var(--gris);
+}
+.pied img {
+  width: 96px;
+  height: auto;
 }
 
 /* Petits écrans */

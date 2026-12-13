@@ -12,7 +12,8 @@ import {
   services,
 } from './data'
 
-const photo = `${import.meta.env.BASE_URL}portrait.jpg`
+const base = import.meta.env.BASE_URL
+const photo = `${base}portrait.jpg`
 
 function Lien({ url, children }: { url: string; children: ReactNode }) {
   const externe = url.startsWith('http')
@@ -68,7 +69,7 @@ export default function App() {
       </a>
       <header className="entete">
         <a className="marque" href="#haut" aria-label="JoOb, retour en haut">
-          JoOb
+          <img src={`${base}joob-marque.png`} alt="JoOb" width={613} height={399} />
         </a>
         <nav aria-label="Sections">
           <a href="#pencum">Péncum Wolof</a>
@@ -99,6 +100,9 @@ export default function App() {
                 </li>
               ))}
             </ol>
+            <p className="devise">
+              <em>Devise</em> une infinité de savoir-faire.
+            </p>
             <p className="voir-aussi">
               <em>Voir aussi</em> <a href="#pencum">Péncum Wolof</a>, <a href="#contact">contact</a>.
             </p>
@@ -260,6 +264,7 @@ export default function App() {
       </main>
 
       <footer className="pied">
+        <img src={`${base}joob-logo.png`} alt="Logo JoOb : Joob, une infinité de savoir-faire" width={613} height={571} />
         <p>JoOb, {new Date().getFullYear()}. Fait à Khombole, au Sénégal.</p>
       </footer>
     </>

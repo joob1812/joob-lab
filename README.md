@@ -2,7 +2,7 @@
 
 Le site de JoOb, la marque de Pape Moussa Diop : ingénieur en systèmes d'information et données, fondateur de [Péncum Wolof](https://pencumwolof.com).
 
-En ligne : https://joob1812.github.io/joob-ap/
+En ligne : https://joob1812.github.io/joob-lab/
 
 ## Modifier le contenu
 
