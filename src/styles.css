@@ -2,13 +2,15 @@
    Les couleurs viennent du logo : bleu nuit, jaune et orange. */
 
 :root {
-  --papier: #f3f4f6;
-  --encre: #0e2656;
-  --indigo: #1f4fa8;
+  /* fond bleu nuit, texte clair */
+  --papier: #0e2656;
+  --encre: #eef1f8;
+  --indigo: #ffc94a;
   --safran: #ffbe1a;
   --orange: #f2711c;
-  --gris: #5b6078;
-  --filet: #d3d6df;
+  --gris: #a9b4d2;
+  --filet: rgba(238, 241, 248, 0.14);
+  --panneau: #091b42;
 
   --serif: 'Literata Variable', Georgia, serif;
   --grotesk: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -61,8 +63,8 @@ a:hover {
   left: 16px;
   top: 12px;
   z-index: 10;
-  background: var(--encre);
-  color: #fff;
+  background: var(--safran);
+  color: var(--papier);
   padding: 8px 14px;
 }
 
@@ -76,7 +78,7 @@ a:hover {
   justify-content: space-between;
   gap: 24px;
   padding: 14px clamp(20px, 5vw, 64px);
-  background: rgba(243, 244, 246, 0.94);
+  background: rgba(14, 38, 86, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--filet);
   font-family: var(--grotesk);
@@ -101,11 +103,12 @@ a:hover {
   text-decoration: none;
 }
 .entete nav a:hover {
-  color: var(--indigo);
+  color: var(--safran);
 }
 .nav-contact {
-  background: var(--encre);
+  background: var(--safran);
   color: var(--papier) !important;
+  font-weight: 700;
   padding: 6px 14px;
   border-radius: 999px;
 }
@@ -124,6 +127,7 @@ main {
 }
 .vedette {
   margin: 0;
+  color: #fff;
   font-weight: 700;
   font-size: clamp(5.5rem, 17vw, 13.5rem);
   line-height: 0.86;
@@ -299,8 +303,9 @@ main {
 .banc {
   margin: 0 0 32px;
   padding: 28px;
-  background: var(--encre);
-  color: var(--papier);
+  background: var(--panneau);
+  color: var(--encre);
+  border: 1px solid var(--filet);
   border-radius: 6px;
 }
 .banc figcaption strong {
@@ -443,7 +448,7 @@ main {
   padding: 3px 12px;
   border: 1px solid var(--filet);
   border-radius: 999px;
-  background: #fff;
+  background: rgba(238, 241, 248, 0.06);
 }
 
 /* Parcours */
@@ -560,4 +565,9 @@ main {
   .sens li {
     animation: none;
   }
+}
+
+::selection {
+  background: var(--safran);
+  color: var(--papier);
 }
