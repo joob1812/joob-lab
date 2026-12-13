@@ -12,7 +12,7 @@ import {
   services,
 } from './data'
 
-const photo = `${import.meta.env.BASE_URL}Profile_1.jpg`
+const photo = `${import.meta.env.BASE_URL}portrait.jpg`
 
 function Lien({ url, children }: { url: string; children: ReactNode }) {
   const externe = url.startsWith('http')
@@ -104,7 +104,7 @@ export default function App() {
             </p>
           </div>
           <figure className="portrait">
-            <img src={photo} alt="Portrait de Pape Moussa Diop" width={682} height={768} />
+            <img src={photo} alt="Portrait de Pape Moussa Diop" width={820} height={923} />
             <figcaption>Pape Moussa Diop, fondateur de JoOb. Khombole, Sénégal.</figcaption>
           </figure>
         </article>
