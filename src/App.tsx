@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   bancTekki,
   certifications,
@@ -8,7 +8,7 @@ import {
   formation,
   langues,
   realisations,
-  sens,
+  savoirFaire,
   services,
 } from './data'
 
@@ -32,6 +32,70 @@ function Rubrique({ id, nom, children }: { id: string; nom: string; children: Re
       </h2>
       <div className="rubrique-corps">{children}</div>
     </section>
+  )
+}
+
+// Le ∞ du logo JoOb : les savoir-faire y tournent en boucle.
+function Infini({ mots }: { mots: string[] }) {
+  const chemin =
+    'M300,170 C370,60 560,40 560,170 C560,300 370,280 300,170 C230,60 40,40 40,170 C40,300 230,280 300,170 Z'
+  const motif = mots.join('  ✦  ') + '  ✦  '
+  const refChemin = useRef<SVGPathElement>(null)
+  const refTexte = useRef<SVGTextPathElement>(null)
+  const [repetitions, setRepetitions] = useState(4)
+
+  useEffect(() => {
+    const p = refChemin.current
+    const t = refTexte.current
+    if (!p || !t) return
+    const longueurChemin = p.getTotalLength()
+    const longueurTotale = (t.parentNode as SVGTextElement).getComputedTextLength()
+    const longueurMotif = longueurTotale / repetitions
+    const besoin = Math.ceil(longueurChemin / longueurMotif) + 1
+    if (besoin !== repetitions) {
+      setRepetitions(besoin)
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let image = 0
+    const debut = performance.now()
+    const vitesse = 38 // unités par seconde
+    const tourne = (maintenant: number) => {
+      const decalage = ((maintenant - debut) / 1000) * vitesse
+      t.setAttribute('startOffset', String(-(decalage % longueurMotif)))
+      image = requestAnimationFrame(tourne)
+    }
+    image = requestAnimationFrame(tourne)
+    return () => cancelAnimationFrame(image)
+  }, [repetitions])
+
+  return (
+    <figure className="infini">
+      <svg viewBox="0 0 600 340" role="img" aria-label={`Une infinité de savoir-faire : ${mots.join(', ')}`}>
+        <defs>
+          <linearGradient id="degrade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffd23f" />
+            <stop offset="0.55" stopColor="#ffa21a" />
+            <stop offset="1" stopColor="#f2611c" />
+          </linearGradient>
+        </defs>
+        <path
+          id="boucle"
+          ref={refChemin}
+          d={chemin}
+          fill="none"
+          stroke="url(#degrade)"
+          strokeWidth="46"
+          strokeLinejoin="round"
+        />
+        <text className="infini-mots" dy="6" aria-hidden="true">
+          <textPath ref={refTexte} href="#boucle">
+            {motif.repeat(repetitions)}
+          </textPath>
+        </text>
+      </svg>
+      <figcaption>Une infinité de savoir-faire</figcaption>
+    </figure>
   )
 }
 
@@ -83,35 +147,28 @@ export default function App() {
       </header>
 
       <main id="contenu">
-        <article className="entree" id="haut" aria-label="Jóob, présentation">
-          <div className="entree-texte">
-            <h1 className="vedette">
-              Jóob
-              <span className="vedette-api" aria-label="prononciation">
-                /ɟoːb/
-              </span>
-            </h1>
-            <p className="categorie">nom propre</p>
-            <ol className="sens">
-              {sens.map((s, i) => (
-                <li key={i} style={{ animationDelay: `${300 + i * 260}ms` }}>
-                  {s.abrev && <em>{s.abrev} </em>}
-                  {s.texte}
-                </li>
-              ))}
-            </ol>
-            <p className="devise">
-              <em>Devise</em> une infinité de savoir-faire.
+        <section className="accueil" id="haut" aria-labelledby="accueil-titre">
+          <div className="accueil-texte">
+            <img className="avatar" src={photo} alt="Portrait de Pape Moussa Diop" width={820} height={923} />
+            <h1 id="accueil-titre">Pape Moussa Diop</h1>
+            <p className="accroche">
+              Fondateur de JoOb. Ingénieur en systèmes d’information et données, je construis des outils d’IA et des
+              sites web, du jeu de données jusqu’au serveur.
             </p>
-            <p className="voir-aussi">
-              <em>Voir aussi</em> <a href="#pencum">Péncum Wolof</a>, <a href="#contact">contact</a>.
+            <p className="accroche-pencum">
+              Mon projet phare : <strong>Péncum Wolof</strong>, une IA qui traduit et comprend le wolof.
+            </p>
+            <p className="actions">
+              <a className="bouton bouton-plein" href="#pencum">
+                Découvrir Péncum Wolof
+              </a>
+              <a className="bouton bouton-contour" href="#contact">
+                Me contacter
+              </a>
             </p>
           </div>
-          <figure className="portrait">
-            <img src={photo} alt="Portrait de Pape Moussa Diop" width={820} height={923} />
-            <figcaption>Pape Moussa Diop, fondateur de JoOb. Khombole, Sénégal.</figcaption>
-          </figure>
-        </article>
+          <Infini mots={savoirFaire} />
+        </section>
 
         <Rubrique id="pencum" nom="Projet phare">
           <h3 className="titre-projet">Péncum Wolof</h3>
@@ -238,6 +295,11 @@ export default function App() {
 
         <Rubrique id="contact" nom="Contact">
           <p className="chapo">Un projet, une mission, une question sur Péncum Wolof ? Écrivez-moi.</p>
+          <p className="contact-cta">
+            <a className="bouton bouton-plein" href={`mailto:${contact.email}`}>
+              Écrire à JoOb
+            </a>
+          </p>
           <ul className="contact">
             <li>
               <span>E-mail</span>

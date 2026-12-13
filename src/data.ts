@@ -9,19 +9,15 @@ export const contact = {
   github: 'https://github.com/joob1812',
 }
 
-export const sens = [
-  {
-    texte: 'Nom de famille wolof, que l’état civil écrit « Diop ».',
-  },
-  {
-    texte:
-      'Marque de Pape Moussa Diop, ingénieur en systèmes d’information et données. Il construit des outils d’IA et des sites web, du jeu de données jusqu’au serveur.',
-  },
-  {
-    abrev: 'Par ext.',
-    texte:
-      'Tout ce qui sort de cet atelier : Péncum Wolof, des modèles d’IA pour le wolof, des sites et des identités visuelles.',
-  },
+export const savoirFaire = [
+  'IA pour le wolof',
+  'Données',
+  'Reconnaissance vocale',
+  'Sites web',
+  'Design',
+  'Cloud',
+  'Traduction automatique',
+  'Identité visuelle',
 ]
 
 export const chiffresPencum = [

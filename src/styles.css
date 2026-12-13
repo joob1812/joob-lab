@@ -26,6 +26,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
 }
@@ -39,6 +40,7 @@ body {
   line-height: 1.65;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a {
@@ -113,127 +115,120 @@ a:hover {
   border-radius: 999px;
 }
 
-/* Entrée de dictionnaire */
 main {
   padding: 0 clamp(20px, 5vw, 64px);
 }
-.entree {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: end;
-  padding: clamp(48px, 9vw, 120px) 0 clamp(56px, 8vw, 104px);
-  border-bottom: 2px solid var(--encre);
-}
-.vedette {
-  margin: 0;
-  color: #fff;
-  font-weight: 700;
-  font-size: clamp(5.5rem, 17vw, 13.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 0.35em;
-}
-.vedette-api {
-  font-weight: 400;
-  font-style: italic;
-  font-size: 0.16em;
-  letter-spacing: 0;
-  color: var(--gris);
-}
-.categorie {
-  margin: 18px 0 0;
-  font-style: italic;
-  color: var(--gris);
-}
-.sens {
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: sens;
-  max-width: var(--mesure);
-}
-.sens li {
-  counter-increment: sens;
+
+/* Accueil */
+.accueil {
   position: relative;
-  padding-left: 2.2em;
-  margin: 0 0 12px;
-  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
-  line-height: 1.5;
-  animation: apparait 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(40px, 7vw, 96px) 0 clamp(48px, 7vw, 96px);
 }
-.sens li::before {
-  content: counter(sens);
+.accueil::before {
+  content: '';
   position: absolute;
-  left: 0;
-  top: 0.12em;
-  width: 1.45em;
-  height: 1.45em;
+  inset: 0 -20% 0 35%;
+  background: radial-gradient(closest-side, rgba(255, 162, 26, 0.22), transparent 72%);
+  pointer-events: none;
+}
+.accueil-texte {
+  position: relative;
+}
+.avatar {
+  display: block;
+  width: 116px;
+  height: 116px;
+  object-fit: cover;
+  object-position: 50% 30%;
   border-radius: 50%;
-  background: var(--encre);
-  color: var(--papier);
+  padding: 5px;
+  background: linear-gradient(135deg, #ffd23f, #f2611c);
+}
+.accueil h1 {
+  margin: 22px 0 0;
+  font-family: var(--grotesk);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.accroche {
+  margin: 22px 0 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  line-height: 1.55;
+  max-width: 34em;
+}
+.accroche-pencum {
+  margin: 14px 0 0;
+  font-size: 1.1rem;
+  color: var(--gris);
+}
+.accroche-pencum strong {
+  color: #fff;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 0;
+}
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
   font-family: var(--grotesk);
   font-weight: 700;
-  font-size: 0.72em;
-  display: grid;
-  place-items: center;
+  font-size: 1.02rem;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
-.sens li:nth-child(2)::before {
-  background: var(--orange);
+.bouton-plein {
+  background: linear-gradient(120deg, #ffd23f, #ffa21a 55%, #f2611c);
+  color: var(--papier);
+  box-shadow: 0 10px 28px rgba(242, 97, 28, 0.35);
+}
+.bouton-plein:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(242, 97, 28, 0.45);
+}
+.bouton-contour {
   color: #fff;
+  border: 2px solid rgba(238, 241, 248, 0.5);
 }
-.devise {
-  margin: 14px 0 0;
-  padding-left: 2.2em;
-  font-size: 1.05rem;
-}
-.devise em {
-  color: var(--gris);
-  margin-right: 4px;
-}
-.sens em {
-  color: var(--gris);
-}
-.voir-aussi {
-  margin: 22px 0 0;
-  padding-left: 2.2em;
-  font-size: 1.05rem;
-}
-.voir-aussi em {
-  color: var(--gris);
-  margin-right: 4px;
-}
-@keyframes apparait {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.bouton-contour:hover {
+  border-color: #fff;
 }
 
-.portrait {
+.infini {
+  position: relative;
   margin: 0;
 }
-.portrait img {
+.infini svg {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 820 / 923;
-  object-fit: cover;
-  border-radius: 4px;
-  box-shadow: 12px 12px 0 var(--safran), 24px 24px 0 var(--orange);
+  overflow: hidden;
 }
-.portrait figcaption {
-  margin-top: 22px;
-  font-size: 0.9rem;
+.infini-mots {
+  font-family: var(--grotesk);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  fill: #0e2656;
+}
+.infini figcaption {
+  margin-top: 8px;
+  text-align: center;
   font-style: italic;
-  color: var(--gris);
+  font-size: 1.15rem;
+  color: var(--safran);
 }
 
 /* Rubriques : la colonne de gauche joue le rôle des marques d'usage */
@@ -521,11 +516,11 @@ main {
 
 /* Petits écrans */
 @media (max-width: 860px) {
-  .entree {
+  .accueil {
     grid-template-columns: minmax(0, 1fr);
   }
-  .portrait {
-    max-width: 240px;
+  .accueil::before {
+    inset: 40% -30% 0 -30%;
   }
   .rubrique {
     grid-template-columns: minmax(0, 1fr);
@@ -562,12 +557,150 @@ main {
   html {
     scroll-behavior: auto;
   }
-  .sens li {
-    animation: none;
+  .bouton {
+    transition: none;
   }
 }
 
 ::selection {
   background: var(--safran);
   color: var(--papier);
+}
+
+/* Péncum Wolof : la bande aux couleurs du logo */
+#pencum {
+  margin: 0 calc(-1 * clamp(20px, 5vw, 64px));
+  padding-left: clamp(20px, 5vw, 64px);
+  padding-right: clamp(20px, 5vw, 64px);
+  background: linear-gradient(135deg, #ffd23f 0%, #ffb21f 45%, #f47a1c 100%);
+  color: var(--papier);
+  border-bottom: 0;
+}
+#pencum .rubrique-nom {
+  color: rgba(14, 38, 86, 0.75);
+}
+#pencum a {
+  color: var(--papier);
+  text-decoration-thickness: 2px;
+}
+#pencum .chiffres {
+  border-top-color: var(--papier);
+  border-bottom-color: rgba(14, 38, 86, 0.25);
+}
+#pencum .chiffres dt,
+#pencum .chiffres div:first-child dt,
+#pencum .chiffres div:nth-child(2) dt {
+  color: var(--papier);
+  font-size: 2.6rem;
+}
+#pencum .chiffres dd {
+  color: rgba(14, 38, 86, 0.8);
+}
+#pencum .banc {
+  background: var(--papier);
+  border: 0;
+  box-shadow: 0 18px 40px rgba(14, 38, 86, 0.35);
+}
+#pencum .banc a {
+  color: var(--safran);
+}
+
+/* Réalisations : une ligne de temps */
+.chrono {
+  position: relative;
+}
+.chrono::before {
+  content: '';
+  position: absolute;
+  left: 79px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(#ffd23f, #f2611c);
+  opacity: 0.6;
+}
+.chrono li {
+  position: relative;
+  border-top: 0;
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+.chrono li::before {
+  content: '';
+  position: absolute;
+  left: 73px;
+  top: 30px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--papier);
+  border: 3px solid var(--orange);
+}
+.chrono li:first-child::before {
+  top: 8px;
+  background: var(--safran);
+  border-color: var(--safran);
+}
+.annee {
+  color: var(--safran);
+}
+
+/* Services : trois tuiles */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.services > div {
+  display: block;
+  padding: 24px;
+  border-top: 0;
+  border-radius: 10px;
+  background: var(--panneau);
+  border: 1px solid var(--filet);
+  position: relative;
+  overflow: hidden;
+}
+.services > div::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ffd23f, #f2611c);
+}
+.services dt {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+.services dd {
+  color: var(--gris);
+  font-size: 1rem;
+}
+.services dd a {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* Compétences : une couleur par domaine */
+.competences > div:nth-child(1) li {
+  border-color: rgba(255, 210, 63, 0.55);
+}
+.competences > div:nth-child(2) li {
+  border-color: rgba(255, 162, 26, 0.55);
+}
+.competences > div:nth-child(3) li {
+  border-color: rgba(242, 97, 28, 0.6);
+}
+.competences > div:nth-child(4) li {
+  border-color: rgba(238, 241, 248, 0.4);
+}
+
+/* Contact */
+.contact-cta {
+  margin: 0 0 28px;
+}
+
+@media (max-width: 860px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
